@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 6 6 15;
+    --foreground: 139 92 246;
+    --card: 6 6 15;
+    --card-foreground: 139 92 246;
+    --popover: 6 6 15;
+    --popover-foreground: 139 92 246;
+    --primary: 139 92 246;
+    --primary-foreground: 255 255 255;
+    --secondary: 30 27 75;
+    --secondary-foreground: 139 92 246;
+    --muted: 17 14 39;
+    --muted-foreground: 109 40 217;
+    --accent: 109 40 217;
+    --accent-foreground: 255 255 255;
+    --destructive: 239 68 68;
+    --destructive-foreground: 255 255 255;
+    --border: 139 92 246;
+    --input: 30 27 75;
+    --ring: 139 92 246;
+    --radius: 0.5rem;
+    --font-mono: "Courier New", Courier, "Lucida Console", "Monaco", monospace;
+    --font-sans: "Courier New", Courier, "Lucida Console", "Monaco", monospace;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-mono);
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: unset;
+    font-smooth: never;
+    text-rendering: optimizeSpeed;
+  }
+
+  /* Custom scrollbar */
+  .scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--primary) / 0.2) transparent;
+  }
+
+  .scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.2);
+    border-radius: 3px;
+  }
+
+  .scrollbar:hover::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+  }
+
+  /* Glass effect */
+  .bg-glass {
+    background: rgba(6, 6, 15, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Sparkle text effect */
+  .sparkle-text {
+    background: linear-gradient(
+      100deg,
+      hsl(var(--primary)) 20%,
+      hsl(0, 70%, 50%) 50%,
+      hsl(var(--primary)) 80%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: sparkle 5s linear infinite;
+  }
+
+  @keyframes sparkle {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  /* Focus styles for accessibility */
+  .focus-visible:focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  /* Custom slider styles */
+  .slider-track {
+    @apply bg-primary/20;
+  }
+
+  .slider-range {
+    @apply bg-primary;
+  }
+
+  .slider-thumb {
+    @apply bg-primary border-2 border-background shadow-lg;
+  }
+
+  .glitch-text {
+    background-image: url(https://r2.fakecrime.bio/assets/sparkles/white.gif);
+    background-size: cover;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    animation: glitch 0.3s linear infinite;
+  }
+
+  @keyframes glitch {
+    0% {
+      transform: translate(0);
+    }
+    20% {
+      transform: translate(-2px, 2px);
+    }
+    40% {
+      transform: translate(-2px, -2px);
+    }
+    60% {
+      transform: translate(2px, 2px);
+    }
+    80% {
+      transform: translate(2px, -2px);
+    }
+    to {
+      transform: translate(0);
+    }
+  }
+}
